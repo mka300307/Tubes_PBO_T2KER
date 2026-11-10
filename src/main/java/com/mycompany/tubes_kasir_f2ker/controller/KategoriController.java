@@ -10,34 +10,30 @@ package com.mycompany.tubes_kasir_f2ker.controller;
  */
 
 
+import com.mycompany.tubes_kasir_f2ker.Services.KategoriReader;
 import com.mycompany.tubes_kasir_f2ker.Services.KategoriService;
 import com.mycompany.tubes_kasir_f2ker.model.KategoriItem;
 import java.util.List;
 
-public class KategoriController {
+public class KategoriController implements KategoriReader {          // BARU: implements
 
     private final KategoriService service = new KategoriService();
 
+    @Override                                                         // BARU
     public List<KategoriItem> getAllKategori() {
         return service.getAllKategori();
     }
 
+    @Override                                                         // BARU
     public List<KategoriItem> searchKategori(String keyword) {
         return service.searchKategori(keyword);
     }
 
-    public void addKategori(KategoriItem kategori) {
-        service.addKategori(kategori);
-    }
+    public void addKategori(KategoriItem kategori) { service.addKategori(kategori); }
+    public void updateKategori(KategoriItem kategori) { service.updateKategori(kategori); }
+    public void deleteKategori(int id) { service.deleteKategori(id); }
 
-    public void updateKategori(KategoriItem kategori) {
-        service.updateKategori(kategori);
-    }
-
-    public void deleteKategori(int id) {
-        service.deleteKategori(id);
-    }
-
+    @Override                                                         // BARU
     public int getIdByNama(String namaKategori) {
         return service.getIdByNama(namaKategori);
     }

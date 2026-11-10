@@ -28,11 +28,15 @@ public class MySQLConnectionProvider implements ConnectionProvider {
     }
 
     @Override
-    public Connection getConnection()
-            throws SQLException {
-
-        return DriverManager.getConnection(
-            url, username, password
-        );
+    public Connection getConnection() throws SQLException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("Driver MySQL tidak ditemukan", e);
+        }
+        Connection conn = DriverManager.getConnection(url, username, password);
+        if (conn == null)
+            throw new SQLException("Koneksi tidak berhasil dibuat");
+        return conn;
     }
 }

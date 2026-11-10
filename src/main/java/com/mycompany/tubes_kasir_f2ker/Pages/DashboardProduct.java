@@ -4,6 +4,7 @@
  */
 package com.mycompany.tubes_kasir_f2ker.Pages;
 
+import com.mycompany.tubes_kasir_f2ker.Services.AccessControl;
 import com.mycompany.tubes_kasir_f2ker.controller.ProdukController;
 import com.mycompany.tubes_kasir_f2ker.model.ProdukItem;
 import com.mycompany.tubes_kasir_f2ker.model.SessionUser;
@@ -212,7 +213,7 @@ public class DashboardProduct extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        if (!SessionUser.role.equals("super_admin") && !SessionUser.role.equals("admin")) {
+        if (!AccessControl.boleh(SessionUser.role, AccessControl.FiturAkses.KELOLA_PRODUK)) {
             JOptionPane.showMessageDialog(
                 this,
                 "Anda tidak memiliki akses untuk fitur ini!",

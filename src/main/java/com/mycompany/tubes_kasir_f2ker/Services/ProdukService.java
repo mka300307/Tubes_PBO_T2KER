@@ -15,14 +15,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProdukService {
+    private final ConnectionProvider connectionProvider;
 
-    private static final String URL  = "jdbc:mysql://localhost:3306/db_kasir";
-    private static final String USER = "root";
-    private static final String PASS = "";
+    public ProdukService() {
+        this(new MySQLConnectionProvider("jdbc:mysql://localhost:3306/db_kasir", "root", ""));
+    }
+
+    public ProdukService(ConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
+    }
 
     private Connection getConnection() throws Exception {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        return DriverManager.getConnection(URL, USER, PASS);
+        return connectionProvider.getConnection();
     }
 
     public List<ProdukItem> getAllProduk() {
