@@ -3,6 +3,7 @@ com\mycompany\tubes_kasir_f2ker\Pages\DashboardProduct$1.class
 com\mycompany\tubes_kasir_f2ker\GeneratePassword.class
 com\mycompany\tubes_kasir_f2ker\model\DetailTransaksiItem.class
 com\mycompany\tubes_kasir_f2ker\Tubes_Kasir_F2KER.class
+com\mycompany\tubes_kasir_f2ker\db_connection\properties.class
 com\mycompany\tubes_kasir_f2ker\model\SessionUser.class
 com\mycompany\tubes_kasir_f2ker\Pages\DetailTransaksi$1.class
 com\mycompany\tubes_kasir_f2ker\Pages\DashboardKategori.class
@@ -26,6 +27,7 @@ com\mycompany\tubes_kasir_f2ker\Pages\ManageKategori$1.class
 com\mycompany\tubes_kasir_f2ker\Services\ConnectionProvider.class
 com\mycompany\tubes_kasir_f2ker\controller\TransaksiController.class
 com\mycompany\tubes_kasir_f2ker\Pages\ManageUser$2.class
+com\mycompany\tubes_kasir_f2ker\db_connection\DatabaseConfig.class
 com\mycompany\tubes_kasir_f2ker\Pages\ManageProduk$2.class
 com\mycompany\tubes_kasir_f2ker\controller\ProdukController.class
 com\mycompany\tubes_kasir_f2ker\Pages\ManageUser.class
@@ -33,6 +35,7 @@ com\mycompany\tubes_kasir_f2ker\Services\UserService.class
 com\mycompany\tubes_kasir_f2ker\Services\KeranjangService.class
 com\mycompany\tubes_kasir_f2ker\Services\SessionManager.class
 com\mycompany\tubes_kasir_f2ker\Pages\ManageProduk.class
+com\mycompany\tubes_kasir_f2ker\Services\PostgreSQLConnectionProvider.class
 com\mycompany\tubes_kasir_f2ker\Services\KategoriReader.class
 com\mycompany\tubes_kasir_f2ker\Services\KategoriService.class
 com\mycompany\tubes_kasir_f2ker\controller\AuthController.class

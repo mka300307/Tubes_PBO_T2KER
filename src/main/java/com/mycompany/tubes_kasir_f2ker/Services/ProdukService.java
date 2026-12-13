@@ -17,15 +17,12 @@ import java.util.List;
 public class ProdukService {
     private final ConnectionProvider connectionProvider;
 
-    public ProdukService() {
-        this(new MySQLConnectionProvider("jdbc:mysql://localhost:3306/db_kasir", "root", ""));
-    }
 
     public ProdukService(ConnectionProvider connectionProvider) {
         this.connectionProvider = connectionProvider;
     }
 
-    private Connection getConnection() throws Exception {
+    private Connection getConnection() throws SQLException {
         return connectionProvider.getConnection();
     }
 

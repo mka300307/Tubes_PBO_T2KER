@@ -3,6 +3,8 @@ C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\contr
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\controller\ProdukController.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\controller\TransaksiController.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\controller\UserController.java
+C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\db_connection\DatabaseConfig.java
+C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\db_connection\properties.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\GeneratePassword.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\model\DetailTransaksiItem.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\model\KategoriItem.java
@@ -27,6 +29,7 @@ C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Servi
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Services\KategoriService.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Services\KeranjangService.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Services\MySQLConnectionProvider.java
+C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Services\PostgreSQLConnectionProvider.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Services\ProdukService.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Services\SessionManager.java
 C:\Project\Tubes_Kasir_F2KER\src\main\java\com\mycompany\tubes_kasir_f2ker\Services\TransaksiService.java

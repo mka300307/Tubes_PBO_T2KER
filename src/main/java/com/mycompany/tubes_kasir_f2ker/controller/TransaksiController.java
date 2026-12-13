@@ -10,6 +10,7 @@ package com.mycompany.tubes_kasir_f2ker.controller;
  */
 
 import com.mycompany.tubes_kasir_f2ker.Services.TransaksiService;
+import com.mycompany.tubes_kasir_f2ker.db_connection.DatabaseConfig;
 import com.mycompany.tubes_kasir_f2ker.model.DetailTransaksiItem;
 import com.mycompany.tubes_kasir_f2ker.model.ProdukItem;
 import com.mycompany.tubes_kasir_f2ker.model.TransaksiItem;
@@ -17,7 +18,13 @@ import java.util.List;
 
 public class TransaksiController {
 
-    private final TransaksiService service = new TransaksiService();
+    private final TransaksiService service;
+    
+    public TransaksiController() {
+        this.service = new TransaksiService(
+            DatabaseConfig.getConnectionProvider()
+        );
+    }
 
     public List<ProdukItem> getProdukAktif() {
         return service.getProdukAktif();

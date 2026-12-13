@@ -18,13 +18,14 @@ import java.util.List;
 
 public class TransaksiService {
 
-    private static final String URL  = "jdbc:mysql://localhost:3306/db_kasir";
-    private static final String USER = "root";
-    private static final String PASS = "";
-
-    private Connection getConnection() throws Exception {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        return DriverManager.getConnection(URL, USER, PASS);
+    private final ConnectionProvider connectionProvider;
+    
+    public TransaksiService(ConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
+    }
+    
+    private Connection getConnection() throws SQLException {
+        return connectionProvider.getConnection();
     }
 
     public List<ProdukItem> getProdukAktif() {
@@ -251,18 +252,26 @@ public class TransaksiService {
         }
     }
 
+    
     public List<Object[]> getDashboardTransaksi(String keyword) {
         List<Object[]> list = new ArrayList<>();
-        String sql = "SELECT t.id_transaksi, u.username, SUM(dt.jumlah) AS total_barang, "
+
+        String sql = "SELECT t.id_transaksi, u.username, "
+                   + "SUM(dt.jumlah) AS total_barang, "
                    + "t.total_transaksi, t.tanggal "
                    + "FROM transaksi t "
                    + "JOIN users u ON t.id_user = u.id "
                    + "JOIN detail_transaksi dt ON t.id_transaksi = dt.id_transaksi "
                    + "WHERE u.username LIKE ? "
-                   + "GROUP BY t.id_transaksi ORDER BY t.tanggal DESC";
+                   + "GROUP BY t.id_transaksi, u.username, "
+                   + "t.total_transaksi, t.tanggal "
+                   + "ORDER BY t.tanggal DESC";
+
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, "%" + (keyword == null ? "" : keyword) + "%");
+
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     list.add(new Object[]{
@@ -274,9 +283,13 @@ public class TransaksiService {
                     });
                 }
             }
+
         } catch (Exception e) {
-            throw new RuntimeException("Gagal load dashboard transaksi: " + e.getMessage(), e);
+            throw new RuntimeException(
+                "Gagal load dashboard transaksi: " + e.getMessage(), e
+            );
         }
+
         return list;
     }
 
