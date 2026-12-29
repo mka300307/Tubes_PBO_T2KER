@@ -9,13 +9,18 @@ package com.mycompany.tubes_kasir_f2ker.controller;
  * @author attau
  */
 import com.mycompany.tubes_kasir_f2ker.Services.AuthService;
+import com.mycompany.tubes_kasir_f2ker.db_connection.DatabaseConfig;
 import com.mycompany.tubes_kasir_f2ker.model.UserItem;
 
 public class AuthController {
-
-    private final AuthService service = new AuthService();
+    
+    private final AuthService authService;
+    
+    public AuthController(){
+        this.authService = new AuthService(DatabaseConfig.getConnectionProvider());
+    }
 
     public UserItem login(String username, String password) {
-        return service.login(username, password);
+        return authService.login(username, password);
     }
 }

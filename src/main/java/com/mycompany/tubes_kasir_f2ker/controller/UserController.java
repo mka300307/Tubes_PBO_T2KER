@@ -11,15 +11,18 @@ package com.mycompany.tubes_kasir_f2ker.controller;
 
 
 import com.mycompany.tubes_kasir_f2ker.Services.UserService;
+import com.mycompany.tubes_kasir_f2ker.db_connection.DatabaseConfig;
 import com.mycompany.tubes_kasir_f2ker.model.UserItem;
 import java.util.List;
 
 public class UserController {
 
-    private final UserService service = new UserService();
-
-    public List<UserItem> getAllUser() {
-        return service.getAllUser();
+    private final UserService service;
+    
+    public UserController() {
+        this.service = new UserService(
+            DatabaseConfig.getConnectionProvider()
+        );
     }
 
     public List<UserItem> searchUser(String keyword) {

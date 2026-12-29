@@ -16,15 +16,19 @@ import org.mindrot.jbcrypt.BCrypt;
 import java.sql.*;
 
 public class AuthService {
+    
+    private final ConnectionProvider connectionProvider;
 
-    private static final String URL  = "jdbc:mysql://localhost:3306/db_kasir";
-    private static final String USER = "root";
-    private static final String PASS = "";
+    private final SessionManager sm = new SessionManager();
 
-    private Connection getConnection() throws Exception {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        return DriverManager.getConnection(URL, USER, PASS);
+    public AuthService(ConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
     }
+
+    private Connection getConnection() throws SQLException {
+        return connectionProvider.getConnection();
+    }
+ 
 
     public UserItem login(String username, String password) {
         validateInput(username, password);
@@ -47,10 +51,7 @@ public class AuthService {
                     rs.getString("role")
                 );
 
-                // Simpan ke session
-                SessionUser.id       = user.getId();
-                SessionUser.username = user.getUsername();
-                SessionUser.role     = user.getRole();
+                sm.setSession(user);
 
                 return user;
             }

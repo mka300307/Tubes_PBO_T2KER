@@ -4,6 +4,7 @@
  */
 package com.mycompany.tubes_kasir_f2ker.Pages;
 
+import com.mycompany.tubes_kasir_f2ker.Services.AccessControl;
 import com.mycompany.tubes_kasir_f2ker.controller.ProdukController;
 import com.mycompany.tubes_kasir_f2ker.model.ProdukItem;
 import com.mycompany.tubes_kasir_f2ker.model.SessionUser;
@@ -212,7 +213,7 @@ public class DashboardProduct extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        if (!SessionUser.role.equals("super_admin") && !SessionUser.role.equals("admin")) {
+        if (!AccessControl.boleh(SessionUser.role, AccessControl.FiturAkses.KELOLA_PRODUK)) {
             JOptionPane.showMessageDialog(
                 this,
                 "Anda tidak memiliki akses untuk fitur ini!",
@@ -265,31 +266,7 @@ public class DashboardProduct extends javax.swing.JFrame {
     };
     
     private TableRowSorter<DefaultTableModel> rowSorter = new TableRowSorter<>(model);
-    
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new DashboardProduct().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu Fitur;

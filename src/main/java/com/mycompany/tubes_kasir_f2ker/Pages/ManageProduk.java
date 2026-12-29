@@ -4,8 +4,11 @@
  */
 package com.mycompany.tubes_kasir_f2ker.Pages;
 
+import com.mycompany.tubes_kasir_f2ker.Services.KategoriReader;
+import com.mycompany.tubes_kasir_f2ker.controller.KategoriController;
 import com.mycompany.tubes_kasir_f2ker.model.SessionUser;
 import com.mycompany.tubes_kasir_f2ker.controller.ProdukController;
+import com.mycompany.tubes_kasir_f2ker.model.KategoriItem;
 import com.mycompany.tubes_kasir_f2ker.model.ProdukItem;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -23,6 +26,7 @@ import javax.swing.table.TableRowSorter;
  */
 public class ManageProduk extends javax.swing.JFrame {
     private final ProdukController produkController = new ProdukController();
+    private final KategoriReader kategoriReader = new KategoriController();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManageProduk.class.getName());
     private java.util.Map<String, Integer> kategoriMap = new java.util.HashMap<>();
 
@@ -66,43 +70,21 @@ public class ManageProduk extends javax.swing.JFrame {
     }
     
     private void loadKategori() {
-        Connection conn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            conn = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/db_kasir", "root", ""
-            );
-
-            ps = conn.prepareStatement(
-                "SELECT id_kategori, nama_kategori FROM kategori_produk ORDER BY nama_kategori ASC"
-            );
-            rs = ps.executeQuery();
-
             cmbKategori.removeAllItems();
             kategoriMap.clear();
-
             cmbKategori.addItem("-- Pilih Kategori --");
 
-            while (rs.next()) {
-                String nama = rs.getString("nama_kategori");
-                int id      = rs.getInt("id_kategori");
-                cmbKategori.addItem(nama);
-                kategoriMap.put(nama, id);   
+            List<KategoriItem> daftar = new java.util.ArrayList<>(kategoriReader.getAllKategori());
+            daftar.sort(java.util.Comparator.comparing(KategoriItem::getNama)); // urut nama, seperti query lama
+            for (KategoriItem k : daftar) {
+                cmbKategori.addItem(k.getNama());
+                kategoriMap.put(k.getNama(), k.getId());
             }
-
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
                 "Gagal load kategori: " + e.getMessage(),
                 "Error", JOptionPane.ERROR_MESSAGE);
-        } finally {
-            try {
-                if (rs != null)   rs.close();
-                if (ps != null)   ps.close();
-                if (conn != null) conn.close();
-            } catch (SQLException ex) { ex.printStackTrace(); }
         }
     }
     
@@ -402,27 +384,7 @@ public class ManageProduk extends javax.swing.JFrame {
     
     private TableRowSorter<DefaultTableModel> rowSorter = new TableRowSorter<>(model);
     
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ManageProduk().setVisible(true));
-    }
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

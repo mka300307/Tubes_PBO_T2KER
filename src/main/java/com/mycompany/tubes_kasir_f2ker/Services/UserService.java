@@ -17,13 +17,14 @@ import java.util.List;
 
 public class UserService {
 
-    private static final String URL  = "jdbc:mysql://localhost:3306/db_kasir";
-    private static final String USER = "root";
-    private static final String PASS = "";
-
-    private Connection getConnection() throws Exception {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        return DriverManager.getConnection(URL, USER, PASS);
+    private final ConnectionProvider connectionProvider;
+    
+    public UserService(ConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
+    }
+    
+    private Connection getConnection() throws SQLException {
+        return connectionProvider.getConnection();
     }
 
     public List<UserItem> getAllUser() {

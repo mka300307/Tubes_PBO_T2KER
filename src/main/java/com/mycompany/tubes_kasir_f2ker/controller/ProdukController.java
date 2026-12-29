@@ -9,13 +9,19 @@ package com.mycompany.tubes_kasir_f2ker.controller;
  * @author attau
  */
 import com.mycompany.tubes_kasir_f2ker.Services.ProdukService;
+import com.mycompany.tubes_kasir_f2ker.db_connection.DatabaseConfig;
 import com.mycompany.tubes_kasir_f2ker.model.ProdukItem;
 import java.util.List;
 
 public class ProdukController {
 
-    private final ProdukService service = new ProdukService();
+    private final ProdukService service;
 
+    public ProdukController() {
+        this.service = new ProdukService(
+            DatabaseConfig.getConnectionProvider()
+        );
+    }
     public List<ProdukItem> getAllProduk() {
         return service.getAllProduk();
     }
